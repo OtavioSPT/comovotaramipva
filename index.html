@@ -1,0 +1,505 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <title>Como votaram os deputados da Alepe sobre o IPVA de carros elétricos</title>
+  <style>
+    :root {
+      --orange: #f83d03;
+      --navy: #024796;
+      --green: #12a66a;
+      --red: #df3545;
+      --gray: #858b93;
+      --ink: #182538;
+      --muted: #657184;
+      --line: #e5e9ef;
+      --surface: #ffffff;
+      --page: #f4f6f9;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; min-height: 100%; }
+    body {
+      background: var(--page);
+      color: var(--ink);
+      font-family: Arial, Helvetica, sans-serif;
+      padding: 10px 14px 12px;
+    }
+    .panel {
+      width: min(100%, 1120px);
+      margin: 0 auto;
+      background: var(--surface);
+      border: 1px solid #e9edf2;
+      border-radius: 16px;
+      padding: 13px 18px 10px;
+      box-shadow: 0 5px 22px rgba(20, 39, 65, .055);
+      overflow: hidden;
+    }
+    .topline {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 5px;
+    }
+    .brand img { display: block; width: 124px; max-height: 34px; object-fit: contain; object-position: left center; }
+    .eyebrow {
+      color: var(--navy);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: .11em;
+      text-transform: uppercase;
+      text-align: right;
+    }
+    h1 {
+      color: var(--navy);
+      font-size: clamp(19px, 2.35vw, 27px);
+      line-height: 1.12;
+      margin: 2px 0 4px;
+      letter-spacing: -.035em;
+      text-align: center;
+    }
+    .subtitle {
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.35;
+      text-align: center;
+      margin: 0 auto 10px;
+      max-width: 760px;
+    }
+    .summary {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+      margin: 0 auto 9px;
+      max-width: 850px;
+    }
+    .summary-btn {
+      appearance: none;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: #fff;
+      color: var(--ink);
+      padding: 7px 9px 6px;
+      cursor: pointer;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      min-height: 48px;
+      transition: border-color .15s ease, box-shadow .15s ease, transform .15s ease;
+      font: inherit;
+    }
+    .summary-btn:hover { transform: translateY(-1px); box-shadow: 0 3px 10px rgba(20,39,65,.07); }
+    .summary-btn:focus-visible, .member:focus-visible, .search:focus-visible, .clear-btn:focus-visible {
+      outline: 3px solid rgba(2,71,150,.22); outline-offset: 2px;
+    }
+    .summary-btn[aria-pressed="true"] { border-color: var(--navy); box-shadow: inset 0 0 0 1px var(--navy); }
+    .summary-left { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+    .summary-label { font-size: 10px; font-weight: 700; color: var(--muted); white-space: nowrap; }
+    .summary-number { font-size: 20px; font-weight: 800; line-height: 1; color: var(--ink); font-variant-numeric: tabular-nums; }
+    .summary-dot { width: 9px; height: 9px; border-radius: 50%; flex: 0 0 auto; }
+    .summary-btn.total .summary-dot { background: var(--navy); }
+    .summary-btn.yes .summary-dot { background: var(--green); }
+    .summary-btn.no .summary-dot { background: var(--red); }
+    .summary-btn.abstain .summary-dot { background: var(--gray); }
+    .controls {
+      max-width: 850px;
+      margin: 0 auto 7px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .legend { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+    .legend-item { display: inline-flex; align-items: center; gap: 5px; font-size: 10px; color: #4e5a6b; white-space: nowrap; }
+    .legend-dot { width: 8px; height: 8px; border-radius: 50%; }
+    .search-area { display: flex; align-items: center; gap: 6px; }
+    .search {
+      width: 174px;
+      min-width: 0;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 7px 9px;
+      font: inherit;
+      font-size: 11px;
+      color: var(--ink);
+      background: #fff;
+    }
+    .clear-btn {
+      border: 0;
+      background: transparent;
+      color: var(--navy);
+      font-size: 10px;
+      font-weight: 700;
+      padding: 6px 2px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .visual-wrap {
+      border-top: 1px solid #eef1f5;
+      padding-top: 7px;
+      min-height: 405px;
+    }
+    .visual-heading {
+      max-width: 850px;
+      margin: 0 auto 5px;
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .visual-heading strong { color: var(--navy); font-size: 11px; }
+    .visual-heading span { color: var(--muted); font-size: 9px; }
+    .visual-grid {
+      max-width: 850px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1px;
+    }
+    .vote-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      gap: clamp(2px, .55vw, 8px);
+      width: 100%;
+    }
+    .member {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: inherit;
+      padding: 0 1px 2px;
+      width: clamp(65px, 8.4vw, 91px);
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      cursor: pointer;
+      border-radius: 8px;
+      font: inherit;
+    }
+    .member:hover .photo, .member:focus-visible .photo { transform: scale(1.06); }
+    .photo {
+      display: block;
+      width: clamp(34px, 4.35vw, 46px);
+      height: clamp(34px, 4.35vw, 46px);
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: center 22%;
+      border: 3px solid var(--vote-color);
+      background: #e8edf3;
+      transition: transform .15s ease;
+    }
+    .member-name {
+      max-width: 100%;
+      color: #26364a;
+      font-size: clamp(8px, .83vw, 10px);
+      line-height: 1.05;
+      font-weight: 700;
+      text-align: center;
+      overflow-wrap: anywhere;
+    }
+    .member-party {
+      color: #788394;
+      font-size: 8px;
+      line-height: 1;
+      font-weight: 700;
+      letter-spacing: .02em;
+    }
+    .member[data-vote="yes"] { --vote-color: var(--green); }
+    .member[data-vote="no"] { --vote-color: var(--red); }
+    .member[data-vote="abstain"] { --vote-color: var(--gray); }
+    .filtered-grid {
+      display: grid;
+      grid-template-columns: repeat(8, minmax(0, 1fr));
+      gap: 5px 2px;
+      justify-items: center;
+    }
+    .empty-state { color: var(--muted); text-align: center; font-size: 12px; padding: 44px 8px; }
+    .detail {
+      max-width: 850px;
+      margin: 5px auto 0;
+      min-height: 16px;
+      color: var(--muted);
+      font-size: 9px;
+      text-align: center;
+    }
+    .detail strong { color: var(--navy); }
+    .foot {
+      border-top: 1px solid #eef1f5;
+      margin-top: 5px;
+      padding-top: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      color: #8791a0;
+      font-size: 9px;
+    }
+    .foot b { color: var(--orange); font-size: 9px; letter-spacing: .04em; }
+    @media (min-width: 900px) {
+      .panel { padding-left: 24px; padding-right: 24px; }
+    }
+    @media (max-width: 620px) {
+      body { padding: 0; background: #fff; }
+      .panel { border: 0; border-radius: 0; box-shadow: none; padding: 10px 10px 8px; }
+      .topline { margin-bottom: 7px; }
+      .brand img { width: 110px; max-height: 30px; }
+      .eyebrow { font-size: 8px; }
+      h1 { font-size: 21px; margin-top: 5px; }
+      .subtitle { font-size: 11px; margin-bottom: 10px; }
+      .summary { gap: 5px; margin-bottom: 9px; }
+      .summary-btn { min-height: 48px; padding: 6px 6px; border-radius: 8px; }
+      .summary-label { font-size: 9px; }
+      .summary-number { font-size: 18px; }
+      .summary-dot { width: 7px; height: 7px; }
+      .controls { flex-direction: column; align-items: stretch; gap: 7px; }
+      .legend { justify-content: center; gap: 11px; }
+      .search-area { width: 100%; }
+      .search { width: 100%; font-size: 12px; }
+      .visual-wrap { min-height: 0; }
+      .visual-heading { margin-bottom: 8px; }
+      .visual-grid.triangle, .filtered-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px 4px; }
+      .vote-row { display: contents; }
+      .member { width: 100%; gap: 3px; padding: 2px 2px 4px; }
+      .photo { width: 48px; height: 48px; }
+      .member-name { font-size: 10px; line-height: 1.1; max-width: 112px; }
+      .member-party { font-size: 8px; }
+      .detail { margin-top: 9px; font-size: 10px; }
+      .foot { margin-top: 10px; font-size: 8px; }
+    }
+    @media (max-width: 350px) {
+      .visual-grid.triangle, .filtered-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .summary-label { white-space: normal; }
+    }
+  </style>
+</head>
+<body>
+  <main class="panel">
+    <div class="topline">
+      <a class="brand" href="https://jamildo.com" target="_blank" rel="noopener noreferrer" aria-label="Ir para Jamildo.com">
+        <img src="https://jamildo.com/media/uploads/logojamildo.png" alt="Jamildo.com">
+      </a>
+      <div class="eyebrow">Política · Pernambuco</div>
+    </div>
+
+    <h1>Como votaram os deputados da Alepe sobre o IPVA de carros elétricos</h1>
+    <p class="subtitle">Votação sobre a cobrança do imposto para veículos elétricos · 37 deputados presentes</p>
+
+    <section class="summary" aria-label="Resumo da votação">
+      <button class="summary-btn total" type="button" data-filter="all" aria-pressed="true">
+        <span class="summary-left"><span class="summary-label">Presentes</span><span class="summary-number">37</span></span><span class="summary-dot"></span>
+      </button>
+      <button class="summary-btn yes" type="button" data-filter="yes" aria-pressed="false">
+        <span class="summary-left"><span class="summary-label">A favor</span><span class="summary-number">29</span></span><span class="summary-dot"></span>
+      </button>
+      <button class="summary-btn no" type="button" data-filter="no" aria-pressed="false">
+        <span class="summary-left"><span class="summary-label">Contra</span><span class="summary-number">6</span></span><span class="summary-dot"></span>
+      </button>
+      <button class="summary-btn abstain" type="button" data-filter="abstain" aria-pressed="false">
+        <span class="summary-left"><span class="summary-label">Abstenções</span><span class="summary-number">2</span></span><span class="summary-dot"></span>
+      </button>
+    </section>
+
+    <div class="controls">
+      <div class="legend" aria-label="Legenda">
+        <span class="legend-item"><i class="legend-dot" style="background:var(--green)"></i>A favor da cobrança</span>
+        <span class="legend-item"><i class="legend-dot" style="background:var(--red)"></i>Contra a cobrança</span>
+        <span class="legend-item"><i class="legend-dot" style="background:var(--gray)"></i>Abstenção</span>
+      </div>
+      <div class="search-area">
+        <input class="search" id="search" type="search" placeholder="Buscar deputado ou partido" aria-label="Buscar deputado ou partido">
+        <button class="clear-btn" id="clear" type="button">Limpar</button>
+      </div>
+    </div>
+
+    <section class="visual-wrap" aria-label="Painel com os votos dos deputados">
+      <div class="visual-heading">
+        <strong id="viewTitle">Painel de votação</strong>
+        <span id="resultCount">37 parlamentares</span>
+      </div>
+      <div class="visual-grid triangle" id="visualGrid" aria-live="polite"></div>
+      <div class="detail" id="detail">Selecione um parlamentar para destacar seu voto.</div>
+    </section>
+
+    <footer class="foot">
+      <span>Fonte: dados da votação informados à redação.</span>
+      <b>JAMILDO.COM</b>
+    </footer>
+  </main>
+
+  <script>
+    const members = [
+      { name: "Abimael Santos", party: "PL", vote: "no", photo: "https://www.alepe.pe.gov.br/wp-content/uploads/2023/02/ABIMAEL-SANTOS-scaled-e1675862727585.jpg" },
+      { name: "Adalto Santos", party: "PP", vote: "yes", photo: "https://www.alepe.pe.gov.br/wp-content/uploads/2015/05/ADALTO-SANTOS-V2-scaled-e1736175493765.jpg" },
+      { name: "Aglailson Victor", party: "PSD", vote: "yes", photo: "https://www.alepe.pe.gov.br/wp-content/uploads/2019/02/AGLAILSON-VICTOR-scaled-e1675862920250.jpg" },
+      { name: "Álvaro Porto", party: "MDB", vote: "abstain", photo: "https://www.alepe.pe.gov.br/wp-content/uploads/2015/05/AlvaroPorto_001-scaled-e1675863047630.jpg" },
+      { name: "Antonio Coelho", party: "UNIÃO", vote: "yes", photo: "https://www.alepe.pe.gov.br/wp-content/uploads/2019/02/ANTONIO-COELHO-scaled-e1675863217804.jpg" },
+      { name: "Antônio Moraes", party: "PSD", vote: "yes", photo: "https://www.alepe.pe.gov.br/wp-content/uploads/2015/05/Antonio-Moraes.png" },
+      { name: "Cayo Albino", party: "PSB", vote: "no", photo: "https://www.alepe.pe.gov.br/wp-content/uploads/2025/01/RG_1539-1-scaled-e1736174633977.jpg" },
+      { name: "Coronel Alberto Feitosa", party: "PL", vote: "no", photo: "https://www.alepe.pe.gov.br/wp-content/uploads/2018/04/AlbertoFeitosa_001-scaled-e1675863386211.jpg" },
+      { name: "Débora Almeida", party: "PSD", vote: "yes", photo: "https://www.alepe.pe.gov.br/wp-content/uploads/2023/02/Debora-Almeida.png" },
+      { name: "Diogo Moraes", party: "PSB", vote: "no", photo: "https://www.alepe.pe.gov.br/wp-content/uploads/2019/02/Diogo-Moraes.png" },
+      { name: "Doriel Barros", party: "PT", vote: "yes", photo: "https://www.alepe.pe.gov.br/wp-content/uploads/2019/02/DORIEL-BARROS-scaled-e1675863648402.jpg" },
+      { name: "Edson Vieira", party: "PODE", vote: "yes", photo: "https://www.alepe.pe.gov.br/wp-content/uploads/2023/09/Edson-Vieira-flip-2.png" },
+      { name: "Eriberto Filho", party: "PSB", vote: "yes", photo: "https://www.alepe.pe.gov.br/wp-content/uploads/2023/02/ERIBERTO-FILHO-scaled-e1676402906319.jpg" },
+      { name: "Fabrizio Ferraz", party: "PODE", vote: "yes", photo: "https://www.alepe.pe.gov.br/wp-content/uploads/2019/02/FABRIZIO-FERRAZ-scaled-e1675863783832.jpg" },
+      { name: "Francismar Pontes", party: "PSB", vote: "yes", photo: "https://www.alepe.pe.gov.br/wp-content/uploads/2015/05/03.12-FOTO_FRANCISMAR-RG-002-scaled-e1741948345928.jpg" },
+      { name: "Gustavo Gouveia", party: "PODE", vote: "yes", photo: "https://www.alepe.pe.gov.br/wp-content/uploads/2019/02/GUSTAVO-GOUVEIA-scaled-e1675859397629.jpg" },
+      { name: "Henrique Queiroz Filho", party: "PP", vote: "yes", photo: "https://www.alepe.pe.gov.br/wp-content/uploads/2019/02/HenriqueQueirozFilho-scaled-e1675863870515.jpg" },
+      { name: "Izaías Régis", party: "PSD", vote: "yes", photo: "https://www.alepe.pe.gov.br/wp-content/uploads/2023/02/IZAIAS-REGIS-scaled-e1675859777797.jpg" },
+      { name: "Jarbas Filho", party: "PSD", vote: "yes", photo: "https://www.alepe.pe.gov.br/wp-content/uploads/2023/02/Jarbas-Filho.png" },
+      { name: "Jeferson Timóteo", party: "PODE", vote: "yes", photo: "https://www.alepe.pe.gov.br/wp-content/uploads/2023/02/JEFERSON-TIMOTEO-1-scaled-e1675860179567.jpg" },
+      { name: "João de Nadegi", party: "PV", vote: "yes", photo: "https://www.alepe.pe.gov.br/wp-content/uploads/2023/02/Joao-de-Nadegi-1.png" },
+      { name: "João Paulo Costa", party: "PT", vote: "yes", photo: "https://www.alepe.pe.gov.br/wp-content/uploads/2019/02/Joao-Paulo-Costa.png" },
+      { name: "João Paulo do PT", party: "PT", vote: "yes", photo: "https://www.alepe.pe.gov.br/wp-content/uploads/2019/02/Joao-Paulo.png" },
+      { name: "Joãozinho Tenório", party: "PSD", vote: "yes", photo: "https://www.alepe.pe.gov.br/wp-content/uploads/2023/02/Joaozinho-Tenorio.png" },
+      { name: "Joaquim Lira", party: "PV", vote: "yes", photo: "https://www.alepe.pe.gov.br/wp-content/uploads/2015/05/JOAQUIM-LIRA-4-scaled-e1675860569922.jpg" },
+      { name: "Joel da Harpa", party: "PP", vote: "yes", photo: "https://www.alepe.pe.gov.br/wp-content/uploads/2015/05/JOEL-DA-HARPA-V2-scaled-e1730987062752.jpg" },
+      { name: "Kaio Maniçoba", party: "PP", vote: "yes", photo: "https://www.alepe.pe.gov.br/wp-content/uploads/2023/02/KAIO-MANICOBA-scaled-e1675860922583.jpg" },
+      { name: "Mário Ricardo", party: "PODE", vote: "no", photo: "https://www.alepe.pe.gov.br/wp-content/uploads/2023/02/MARIO-RICARDO-1-scaled-e1676403125673.jpg" },
+      { name: "Nino de Enoque", party: "PL", vote: "yes", photo: "https://www.alepe.pe.gov.br/wp-content/uploads/2023/02/NINO-DE-ENOQUE-scaled-e1675861405733.jpg" },
+      { name: "Pastor Cleiton Collins", party: "PP", vote: "yes", photo: "https://www.alepe.pe.gov.br/wp-content/uploads/2015/05/PASTOR-CLEITON-COLLINS-1-scaled-e1675861489159.jpg" },
+      { name: "Pastor Júnior Tércio", party: "PP", vote: "yes", photo: "https://www.alepe.pe.gov.br/wp-content/uploads/2023/02/08.09-PASTOR_JUNIOR_TERCIO-RS-002-scaled-e1691755356373.jpg" },
+      { name: "Romero Sales Filho", party: "PSD", vote: "yes", photo: "https://www.alepe.pe.gov.br/wp-content/uploads/2019/02/ROMERO-SALES-FILHO-scaled-e1675862065162.jpg" },
+      { name: "Rosa Amorim", party: "PT", vote: "abstain", photo: "https://www.alepe.pe.gov.br/wp-content/uploads/2023/02/ROSA-AMORIM-scaled-e1675862161271.jpg" },
+      { name: "Sileno Guedes", party: "PSB", vote: "no", photo: "https://www.alepe.pe.gov.br/wp-content/uploads/2023/02/Sileno-Guedes.png" },
+      { name: "Simone Santana", party: "PSB", vote: "yes", photo: "https://www.alepe.pe.gov.br/wp-content/uploads/2015/05/SIMONE-SANTANA-1-scaled-e1675862417317.jpg" },
+      { name: "Wanderson Florêncio", party: "PODE", vote: "yes", photo: "https://www.alepe.pe.gov.br/wp-content/uploads/2019/02/wandersonFlorencio.jpg" },
+      { name: "William Brígido", party: "PSD", vote: "yes", photo: "https://www.alepe.pe.gov.br/wp-content/uploads/2019/02/WILLIAM-BRIGIDO-scaled-e1675862649941.jpg" }
+    ];
+
+    const rowPatterns = [
+      ["yes", "yes", "yes", "yes", "yes", "yes", "yes", "abstain"],
+      ["yes", "yes", "yes", "yes", "yes", "yes", "abstain"],
+      ["yes", "yes", "yes", "yes", "yes", "no"],
+      ["yes", "yes", "yes", "yes", "no"],
+      ["yes", "yes", "yes", "no"],
+      ["yes", "yes", "no"],
+      ["yes", "no"],
+      ["yes", "no"]
+    ];
+    const labels = { all: "Painel de votação", yes: "Votos a favor da cobrança", no: "Votos contra a cobrança", abstain: "Abstenções" };
+    let activeFilter = "all";
+    let selectedMember = null;
+    const grid = document.getElementById("visualGrid");
+    const search = document.getElementById("search");
+    const resultCount = document.getElementById("resultCount");
+    const viewTitle = document.getElementById("viewTitle");
+    const detail = document.getElementById("detail");
+
+    function createMemberButton(member) {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "member";
+      button.dataset.vote = member.vote;
+      button.setAttribute("aria-label", `${member.name}, ${member.party}, ${voteLabel(member.vote)}`);
+      button.title = `${member.name} · ${member.party} · ${voteLabel(member.vote)}`;
+
+      const img = document.createElement("img");
+      img.className = "photo";
+      img.src = member.photo;
+      img.alt = `Foto de ${member.name}`;
+      img.loading = "lazy";
+      img.referrerPolicy = "no-referrer";
+      img.addEventListener("error", () => {
+        img.removeAttribute("src");
+        img.alt = `Foto indisponível: ${member.name}`;
+        img.classList.add("photo-fallback");
+        img.style.objectFit = "contain";
+      }, { once: true });
+
+      const name = document.createElement("span");
+      name.className = "member-name";
+      name.textContent = member.name;
+      const party = document.createElement("span");
+      party.className = "member-party";
+      party.textContent = member.party;
+
+      button.append(img, name, party);
+      button.addEventListener("click", () => {
+        selectedMember = member;
+        detail.innerHTML = `<strong>${escapeHtml(member.name)}</strong> · ${escapeHtml(member.party)} · ${voteLabel(member.vote)}.`;
+        grid.querySelectorAll(".member").forEach(el => el.classList.remove("is-selected"));
+        button.classList.add("is-selected");
+      });
+      return button;
+    }
+
+    function voteLabel(vote) {
+      return vote === "yes" ? "A favor da cobrança" : vote === "no" ? "Contra a cobrança" : "Abstenção";
+    }
+    function escapeHtml(value) {
+      return value.replace(/[&<>"']/g, char => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[char]));
+    }
+    function render() {
+      const query = search.value.trim().toLocaleLowerCase("pt-BR");
+      const filtered = members.filter(member => {
+        const matchesVote = activeFilter === "all" || member.vote === activeFilter;
+        const matchesText = !query || `${member.name} ${member.party}`.toLocaleLowerCase("pt-BR").includes(query);
+        return matchesVote && matchesText;
+      });
+      grid.innerHTML = "";
+      grid.className = "visual-grid";
+      viewTitle.textContent = labels[activeFilter];
+      resultCount.textContent = `${filtered.length} ${filtered.length === 1 ? "parlamentar" : "parlamentares"}`;
+
+      if (filtered.length === 0) {
+        const empty = document.createElement("div");
+        empty.className = "empty-state";
+        empty.textContent = "Nenhum parlamentar encontrado.";
+        grid.appendChild(empty);
+        detail.textContent = "";
+        return;
+      }
+
+      if (activeFilter === "all" && !query) {
+        grid.classList.add("triangle");
+        const buckets = {
+          yes: members.filter(member => member.vote === "yes"),
+          no: members.filter(member => member.vote === "no"),
+          abstain: members.filter(member => member.vote === "abstain")
+        };
+        rowPatterns.forEach(pattern => {
+          const row = document.createElement("div");
+          row.className = "vote-row";
+          pattern.forEach(vote => row.appendChild(createMemberButton(buckets[vote].shift())));
+          grid.appendChild(row);
+        });
+      } else {
+        grid.classList.add("filtered-grid");
+        filtered.forEach(member => grid.appendChild(createMemberButton(member)));
+      }
+      if (selectedMember && filtered.some(member => member.name === selectedMember.name)) {
+        detail.innerHTML = `<strong>${escapeHtml(selectedMember.name)}</strong> · ${escapeHtml(selectedMember.party)} · ${voteLabel(selectedMember.vote)}.`;
+      } else {
+        detail.textContent = "Selecione um parlamentar para destacar seu voto.";
+      }
+    }
+
+    document.querySelectorAll(".summary-btn").forEach(button => {
+      button.addEventListener("click", () => {
+        activeFilter = button.dataset.filter;
+        document.querySelectorAll(".summary-btn").forEach(item => item.setAttribute("aria-pressed", String(item === button)));
+        render();
+      });
+    });
+    search.addEventListener("input", render);
+    document.getElementById("clear").addEventListener("click", () => {
+      search.value = "";
+      activeFilter = "all";
+      document.querySelectorAll(".summary-btn").forEach(button => button.setAttribute("aria-pressed", String(button.dataset.filter === "all")));
+      render();
+      search.focus();
+    });
+
+    render();
+  </script>
+</body>
+</html>
